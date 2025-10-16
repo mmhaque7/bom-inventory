@@ -1,11 +1,35 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+import Layout from "../layouts/Layout.astro";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
 
 // Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
 // Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
 ---
 
 <Layout>
-	<Welcome />
+  <main class="mx-auto max-w-6xl p-6 space-y-6">
+    <h1 class="text-2xl font-semibold">BOM / Inventory Starter</h1>
+    <div class="grid sm:grid-cols-2 gap-4">
+      <Card>
+        <CardHeader className="flex items-center justify-between">
+          <h2 class="font-medium">Inventory</h2>
+          <a href="/inventory" class="text-sm underline">Open</a>
+        </CardHeader>
+        <CardContent><p>On-hand, allocated, available.</p></CardContent>
+      </Card>
+      <Card>
+        <CardHeader className="flex items-center justify-between">
+          <h2 class="font-medium">Build</h2>
+          <a href="/build" class="text-sm underline">Open</a>
+        </CardHeader>
+        <CardContent><p>Feasibility & assemble finished SKUs.</p></CardContent>
+      </Card>
+    </div>
+    <div class="flex gap-3">
+      <a href="/inventory"><Button>Inventory</Button></a>
+      <a href="/products"><Button variant="outline">Products</Button></a>
+      <a href="/bom"><Button variant="outline">BOM Editor</Button></a>
+    </div>
+  </main>
 </Layout>
